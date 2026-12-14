@@ -1,0 +1,96 @@
+﻿@model Evrak_takip_proje.Models.Document
+
+@{
+    ViewData["Title"] = "Evrak Detayı";
+    var fileExtension = !string.IsNullOrEmpty(Model.FilePath)
+        ? System.IO.Path.GetExtension(Model.FilePath).ToLower()
+        : "";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-lg border-0 rounded-3">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center py-3">
+            <div>
+                <h4 class="mb-0 d-inline-block me-2">📄 @Model.Title</h4>
+                <span class="badge bg-light text-primary fs-6">@Model.CreatedDate.ToString("dd MMM yyyy")</span>
+            </div>
+            <div>
+                @if (!string.IsNullOrEmpty(Model.FilePath))
+                {
+                    <a href="~/uploads/@Model.FilePath" download class="btn btn-success btn-sm fw-bold me-2">
+                        <i class="bi bi-download"></i> İndir
+                    </a>
+                }
+
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning btn-sm text-dark fw-bold me-2">
+                    <i class="bi bi-pencil-square"></i> Düzenle
+                </a>
+                <a asp-action="Index" class="btn btn-light btn-sm fw-bold">
+                    <i class="bi bi-arrow-left"></i> Listeye Dön
+                </a>
+            </div>
+        </div>
+
+        <div class="card-body p-4">
+            <div class="row mb-4">
+                <div class="col-md-12">
+                    <h5 class="text-dark border-bottom pb-2">📝 Açıklama</h5>
+                    <p class="fs-5 text-dark">
+                        @(string.IsNullOrEmpty(Model.Description) ? "Açıklama girilmemiş." : Model.Description)
+                    </p>
+
+                    <div class="mt-3">
+                        <i class="bi bi-tags-fill text-info me-2"></i> <strong>Etiketler:</strong>
+                        @if (!string.IsNullOrEmpty(Model.Tags))
+                        {
+                            foreach (var tag in Model.Tags.Split(','))
+                            {
+                                <span class="badge bg-secondary me-1">@tag.Trim()</span>
+                            }
+                        }
+                        else
+                        {
+                            <span class="text-muted">Etiket yok</span>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="card bg-light border-0 p-3 rounded-3 shadow-sm">
+                <h5 class="mb-3 text-dark fw-bold border-bottom border-dark pb-2">
+                    <i class="bi bi-eye"></i> Dosya Önizleme
+                </h5>
+
+                @if (string.IsNullOrEmpty(Model.FilePath))
+                {
+                    <div class="alert alert-warning text-center">Dosya yok.</div>
+                }
+                else
+                {
+                    @if (fileExtension == ".jpg" || fileExtension == ".jpeg" || fileExtension == ".png")
+                    {
+                        <div class="text-center">
+                            <img src="~/uploads/@Model.FilePath" class="img-thumbnail shadow-sm" style="max-height: 400px;" />
+                            <br />
+                            <a href="~/uploads/@Model.FilePath" target="_blank" class="btn btn-outline-primary mt-3">Tam Boyut Aç</a>
+                        </div>
+                    }
+                    else if (fileExtension == ".pdf")
+                    {
+                        <div class="ratio" style="--bs-aspect-ratio: 100%; height: 800px;">
+                            <embed src="~/uploads/@Model.FilePath" type="application/pdf" width="100%" height="800px" />
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-5">
+                            <div class="mb-3 fs-1">📁</div>
+                            <p>Önizleme yok.</p>
+                            <a href="~/uploads/@Model.FilePath" class="btn btn-primary">İndir</a>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>

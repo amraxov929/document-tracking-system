@@ -1,0 +1,83 @@
+﻿/* --- SİTE GENELİ RENK AYARLARI --- */
+
+/* 1. RENK TANIMLARI (Senin Paletin) */
+/*:root {
+    --ozel-lacivert: #010326;
+    --ozel-limon: #E2F263;
+    --ozel-sari: #EAF205;
+    --ozel-gri: #BDBEBF;
+}*/
+
+/* 2. NAVBAR (MENÜ) AYARLARI */
+/*.bg-primary {
+    background-color: var(--ozel-lacivert) !important;*/ /* Mavi yerine Lacivert */
+/*}*/
+
+/* Link renkleri */
+/*.navbar-dark .navbar-nav .nav-link {
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-weight: 500;
+}*/
+
+    /* Linkin üzerine gelince Limon rengi olsun */
+    /*.navbar-dark .navbar-nav .nav-link:hover {
+        color: var(--ozel-limon) !important;
+    }*/
+
+/* Logo Rengi */
+/*.navbar-brand {
+    color: var(--ozel-limon) !important;
+}*/
+
+/* 3. TABLO AYARLARI */
+/* Tablo başlık satırı */
+/*.table-light th {
+    background-color: var(--ozel-lacivert) !important;
+    color: white !important;
+    border-bottom: 3px solid var(--ozel-limon) !important;
+}*/
+
+    /* Tablo başlığındaki linkler */
+    /*.table-light th a {
+        color: var(--ozel-limon) !important;
+        text-decoration: none;
+    }*/
+
+/* 4. BUTONLAR */
+
+/* "Ara", "Detay" (Primary) -> Lacivert */
+/*.btn-primary {
+    background-color: var(--ozel-lacivert) !important;
+    border-color: var(--ozel-lacivert) !important;
+    color: white !important;
+}
+
+    .btn-primary:hover {
+        background-color: #0f1445 !important;
+        border-color: var(--ozel-limon) !important;
+        color: var(--ozel-limon) !important;
+    }*/
+
+/* "Yeni Ekle", "Kaydet" (Success) -> Limon Yeşili */
+/*.btn-success {
+    background-color: var(--ozel-limon) !important;
+    border-color: var(--ozel-limon) !important;
+    color: var(--ozel-lacivert) !important;*/ /* Yazısı Lacivert olsun */
+    /*font-weight: 800 !important;*/ /* Kalın Yazı */
+/*}
+
+    .btn-success:hover {
+        background-color: var(--ozel-sari) !important;
+        border-color: var(--ozel-sari) !important;
+    }*/
+
+/* 5. DİĞER DETAYLAR */
+/* Kartın üstüne lacivert çizgi */
+/*.card {
+    border-top: 4px solid var(--ozel-lacivert) !important;
+}*/
+
+/* Metinlerdeki "text-primary" sınıfını lacivert yap */
+/*.text-primary {
+    color: var(--ozel-lacivert) !important;
+}*/

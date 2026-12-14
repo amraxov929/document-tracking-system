@@ -1,0 +1,8 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+# Files uploaded while using the app
+wwwroot/uploads/*
+!wwwroot/uploads/.gitkeep

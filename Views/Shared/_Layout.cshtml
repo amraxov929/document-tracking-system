@@ -1,0 +1,177 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Evrak Takip Sistemi</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootswatch/5.3.2/zephyr/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* HTML DEĞİŞKENLERİ */
+        :root {
+            --renk-koyu-mavi: #0D24A6; /* KRBC-3 */
+            --renk-canli-mor: #553DF2; /* KRBC-2 */
+            --renk-orkide: #B35ABF; /* KRBC-1 */
+            --renk-sari: #F2CC0C; /* KRBC-4 */
+            --renk-acik-sari: #F2CF66; /* KRBC-5 */
+            --renk-zemin-mor: #F4F1FF;
+        }
+
+        /* --- NAVBAR (ÜST MENÜ) --- */
+        .bg-primary {
+            background-color: var(--renk-koyu-mavi) !important;
+        }
+
+        .navbar-dark .navbar-nav .nav-link {
+            color: rgba(255, 255, 255, 0.9) !important;
+            transition: color 0.3s;
+        }
+
+            .navbar-dark .navbar-nav .nav-link:hover {
+                color: var(--renk-sari) !important;
+            }
+
+        .navbar-brand {
+            color: var(--renk-sari) !important;
+        }
+
+        /* --- TABLO TASARIMI --- */
+        .table-light th {
+            background-color: var(--renk-koyu-mavi) !important;
+            color: white !important;
+            border-bottom: 3px solid var(--renk-sari) !important;
+        }
+
+            .table-light th a {
+                color: var(--renk-sari) !important;
+                text-decoration: none;
+            }
+
+                .table-light th a:hover {
+                    color: var(--renk-acik-sari) !important;
+                }
+
+        /* --- BUTONLAR --- */
+        .btn-primary {
+            background-color: var(--renk-canli-mor) !important;
+            border-color: var(--renk-canli-mor) !important;
+            color: white !important;
+        }
+
+            .btn-primary:hover {
+                background-color: var(--renk-orkide) !important;
+                border-color: var(--renk-sari) !important;
+            }
+
+        .btn-success {
+            background-color: var(--renk-sari) !important;
+            border-color: var(--renk-sari) !important;
+            color: var(--renk-koyu-mavi) !important;
+            font-weight: 800 !important;
+        }
+
+            .btn-success:hover {
+                background-color: var(--renk-acik-sari) !important;
+                border-color: var(--renk-acik-sari) !important;
+            }
+
+        .btn-secondary {
+            background-color: #e9ecef !important;
+            border-color: #dee2e6 !important;
+            color: var(--renk-koyu-mavi) !important;
+            font-weight: bold !important;
+        }
+
+        /* --- GÜNCELLENEN KISIM: ARKAPLAN VE KARTLAR --- */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--renk-zemin-mor) !important;
+        }
+
+        .card, .bg-light {
+            background-color: #ffffff !important;
+            border-top: 4px solid var(--renk-koyu-mavi) !important;
+            box-shadow: 0 4px 15px rgba(85, 61, 242, 0.1);
+        }
+
+        .text-primary {
+            color: var(--renk-koyu-mavi) !important;
+        }
+
+        a {
+            color: var(--renk-canli-mor);
+            text-decoration: none;
+        }
+
+            a:hover {
+                color: var(--renk-orkide);
+            }
+
+        .table {
+            --bs-table-bg: transparent;
+        }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-3 shadow">
+            <div class="container">
+                <a class="navbar-brand fw-bold" asp-area="" asp-controller="Documents" asp-action="Index">
+                    <i class="bi bi-archive-fill"></i> EVRAK TAKİP
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Documents" asp-action="Index">Evrak Listesi</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Documents" asp-action="Create">
+                                <span style="color: var(--renk-sari); font-weight: bold;">+ Yeni Ekle</span>
+                            </a>
+                        </li>
+                    </ul>
+
+                    @using Microsoft.AspNetCore.Http
+
+                    @if (Context.Session.GetString("AdSoyad") != null)
+                    {
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="text-white fw-bold">
+                                <i class="bi bi-person-circle" style="color: var(--renk-sari);"></i>
+                                Hoşgeldin, @Context.Session.GetString("AdSoyad")
+                            </span>
+
+                            <a asp-controller="Account" asp-action="Logout" class="btn btn-sm btn-danger fw-bold rounded-pill px-3">
+                                <i class="bi bi-box-arrow-right"></i> Çıkış
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container flex-grow-1">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted bg-white mt-auto py-3 shadow-sm">
+        <div class="container text-center">
+            &copy; 2025 - <strong>Evrak Takip Sistemi</strong> - <span style="color: var(--renk-koyu-mavi); font-weight: bold;">Ali Amrahov</span>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

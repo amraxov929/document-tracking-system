@@ -1,0 +1,66 @@
+@model Evrak_takip_proje.Models.Document
+
+@{
+    ViewData["Title"] = "Yeni Evrak Ekle";
+}
+
+<h1>Yeni Evrak Ekle</h1>
+
+<h4>Evrak Bilgileri</h4>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Title" class="control-label fw-bold">Evrak Başlığı</label>
+                <input asp-for="Title" class="form-control" placeholder="Evrak adını giriniz..." />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Description" class="control-label fw-bold">Açıklama</label>
+                <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="control-label fw-bold">Dosya Seç (PDF, Word vb.)</label>
+                <input type="file" name="file" class="form-control" />
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Tags" class="control-label fw-bold">Etiketler</label>
+                <input asp-for="Tags" class="form-control" placeholder="Örn: Fatura, Muhasebe, Acil" />
+                <span asp-validation-for="Tags" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Kaydet ve Yükle" class="btn btn-success" />
+                <a asp-action="Index" class="btn btn-secondary">Listeye Dön</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/4.0.0/jquery.validate.unobtrusive.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            // Formu göndermeden önce kontrol et
+            $("form").submit(function (e) {
+                if (!$(this).valid()) {
+                    // Eğer form geçerli değilse (Eksik alan varsa) sunucuya göndermeyi DURDUR
+                    // Böylece sayfa yenilenmez ve seçtiğin dosya kaybolmaz.
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
+}
